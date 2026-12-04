@@ -10,15 +10,16 @@
   <div>
     <time datetime="{{date}}">{{readableDate}}</time>
     {{#conference}}<a href="{{prefix}}/conferences/{{conference}}" class="conference">{{conference}} {{year}}</a>{{/conference}}
-    {{#openAccess}}<span class="openAccess">[Open Access]</span>{{/openAccess}}
-    {{#toAppear}}<span class="openAccess">[To Appear]</span>{{/toAppear}}
+    {{#pdf}}
+    {{#tags}}<span class="openAccess">[{{.}}]</span>{{/tags}}
+    {{/pdf}}
   </div>
-  {{^conference}}
+  {{^pdf}}
   <ul>
     {{#tags}}
     <li class="tag"><a href="{{prefix}}/tags/{{.}}">{{.}}</a></li>
     {{/tags}}
   </ul>
-  {{/conference}}
+  {{/pdf}}
 </header>
 

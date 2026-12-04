@@ -6,7 +6,8 @@ authors:
 conference: "Haskell Symposium"
 doi: https://doi.org/10.1145/3677999.3678282
 pdf: https://dl.acm.org/doi/pdf/10.1145/3677999.3678282
-openAccess: true
+tags:
+    - "Open Access"
 ---
 
 Formal reasoning about the time complexity of algorithms and data structures is usually done in interactive theorem provers like Isabelle/HOL. This includes reasoning about _amortized_ time complexity which looks at the worst case performance over a _series_ of operations. However, most programs are not written within a theorem prover and thus use the data structures of the production language. To verify the correctness it is necessary to translate the data structures from the production language into the language of the prover. Such a translation step could introduce errors, for example due to a mismatch in features between the two languages.

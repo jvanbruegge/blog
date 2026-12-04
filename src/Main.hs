@@ -26,6 +26,7 @@ import Data.Maybe (fromMaybe)
 import Control.Monad (foldM)
 import Data.Aeson.Key (fromText)
 import Data.List (sortOn)
+import Data.Maybe (mapMaybe)
 import Data.Ord (Down(..))
 import Data.Set qualified as Set
 import Data.Map.Strict qualified as M
@@ -54,16 +55,15 @@ data Publication = MkPublication
   , date :: String
   , year :: String
   , authors :: [String]
-  , conference :: String
-  , doi :: String
-  , pdf :: Maybe String
+  , conference :: Maybe String
+  , doi :: Maybe String
+  , pdf :: String
   , extended :: Maybe String
   , draft :: Maybe String
   , prefix :: String
   , url :: String
   , readableDate :: String
-  , openAccess :: Bool
-  , toAppear :: Maybe Bool
+  , tags :: [String]
   , content :: String
   }
   deriving stock (Generic, Eq, Ord, Show)
@@ -119,8 +119,8 @@ buildRules = do
   let allTags = Set.toList $ foldr (Set.union . Set.fromList . (.tags)) Set.empty allPosts
   void . forP allTags $ \tag -> buildPostList (Just (tag, "tags" </> tag)) (filter (elem tag . (.tags)) allPosts)
 
-  let allConferences = Set.toList $ Set.fromList (map (.conference) publications)
-  void . forP allConferences $ \conf -> buildPublications (Just (conf, "conferences" </> conf)) (filter ((==) conf . (.conference)) publications)
+  let allConferences = Set.toList $ Set.fromList (mapMaybe (.conference) publications)
+  void . forP allConferences $ \conf -> buildPublications (Just (conf, "conferences" </> conf)) (filter ((==) (Just conf) . (.conference)) publications)
 
   copyStaticFiles
 
